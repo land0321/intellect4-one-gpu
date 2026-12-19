@@ -91,6 +91,19 @@ The edit subtracts `alpha × (y·d) d` from the attention output of the chosen l
 
 At 3.0 the model over-thinks: one plain coding request ran 1,200 tokens of reasoning without answering.
 
+## Coding ability check
+
+[MiaAI-Lab/local-coding-eval](https://github.com/MiaAI-Lab/local-coding-eval), six core tasks (five agentic repos, one single-shot module), 38 hidden tests, graded in a network-less Docker sandbox. Maximum reasoning, temperature 1.0 (the eval's own setting, top-p 1.0). One run per arm.
+
+| Arm | Hidden tests | Tasks fully passed | Wall time |
+|---|---|---|---|
+| 86 GB build, unedited | 34 of 38 | 4 of 6 | 60 min |
+| 86 GB build + refusal edit (strength 2.0) | 37 of 38 | 5 of 6 | 67 min |
+| Claude Sonnet 5.5 high (the eval's saved baseline) | 37 of 38 | 5 of 6 | |
+| Inkling-2-Mini stock, medium (the eval's saved baseline) | 29 of 38 | 2 of 6 | |
+
+The gap between the two arms is three tests from single sampled runs, which is noise. It shows the edit did not break coding; it does not show the edit helps. The original, uncompressed model has not been run on this eval. Raw rows are in `results/local-coding-eval/`.
+
 ## Caveats
 
 - Single runs, not medians. No controls around each change.
@@ -111,6 +124,7 @@ At 3.0 the model over-thinks: one plain coding request ran 1,200 tokens of reaso
 | `configs/` | Server presets and an OpenCode config |
 | `scripts/` | Smoke tests, refusal eval, ordinary-task check |
 | `results/capture-report.json` | Per-layer statistics of the captured direction |
+| `results/local-coding-eval/` | Per-task rows from the coding ability check |
 
 ## Credits
 
