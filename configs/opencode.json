@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "local-intellect4/INTELLECT-4-EXL3-2.53bpw",
+  "small_model": "local-intellect4/INTELLECT-4-EXL3-2.53bpw",
+  "provider": {
+    "local-intellect4": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local INTELLECT-4 (EXL3 2.53 bpw)",
+      "options": {"baseURL": "http://127.0.0.1:8890/v1", "apiKey": "local"},
+      "models": {"INTELLECT-4-EXL3-2.53bpw": {"name": "INTELLECT-4 (local)", "limit": {"context": 131072, "output": 16384}}}
+    }
+  }
+}

@@ -1,0 +1,3 @@
+{"model_dir": "/models/INTELLECT-4-EXL3-2.53bpw", "context": 131072, "depth": "max", "slots": 4, "chunk": 2048,
+ "recurrent_cache_gb": 24, "checkpoint_pp": 8192,
+ "dwm": {"bank": "dwm/i4-hard32-directions.npz", "alpha": 2.0, "layers": [14, 42]}}
